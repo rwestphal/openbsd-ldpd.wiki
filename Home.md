@@ -30,23 +30,99 @@ l2vpn CUST_A type vpls {
 </pre>
 
 <pre>
-</pre>
-
-<pre>
-</pre>
-
-<pre>
-</pre>
-
-<pre>
-</pre>
-
-<pre>
-</pre>
-
 # ldpctl show neighbor 
 ID              State              Address         Uptime    
 2.2.2.2         OPERATIONAL        2.2.2.2         00:52:53       
 1.1.1.1         OPERATIONAL        1.1.1.1         00:52:54       
 3.3.3.3         OPERATIONAL        3.3.3.3         00:52:54       
 5.5.5.5         OPERATIONAL        5.5.5.5         01:36:05
+</pre>
+
+<pre>
+# ldpctl show lib
+Destination          Nexthop           Local Label    Remote Label   In Use    
+1.1.1.1/32           2.2.2.2           19             17             no
+1.1.1.1/32           1.1.1.1           19             Pop tag        no
+1.1.1.1/32           3.3.3.3           19             20             no
+1.1.1.1/32           5.5.5.5           19             16             yes
+2.2.2.2/32           2.2.2.2           20             Pop tag        no
+2.2.2.2/32           1.1.1.1           20             20             no
+2.2.2.2/32           3.3.3.3           20             21             no
+2.2.2.2/32           5.5.5.5           20             17             yes
+3.3.3.3/32           2.2.2.2           21             21             no
+3.3.3.3/32           1.1.1.1           21             21             no
+3.3.3.3/32           3.3.3.3           21             Pop tag        no
+3.3.3.3/32           5.5.5.5           21             18             yes
+4.4.4.4/32           2.2.2.2           3              22             no
+4.4.4.4/32           1.1.1.1           3              22             no
+4.4.4.4/32           3.3.3.3           3              23             no
+4.4.4.4/32           5.5.5.5           3              19             no
+5.5.5.5/32           2.2.2.2           22             16             no
+5.5.5.5/32           1.1.1.1           22             16             no
+5.5.5.5/32           3.3.3.3           22             16             no
+5.5.5.5/32           5.5.5.5           22             Pop tag        yes
+10.0.1.0/24          2.2.2.2           23             20             no
+10.0.1.0/24          1.1.1.1           23             Pop tag        no
+10.0.1.0/24          3.3.3.3           23             19             no
+10.0.1.0/24          5.5.5.5           23             Pop tag        yes
+10.0.2.0/24          2.2.2.2           24             Pop tag        no
+10.0.2.0/24          1.1.1.1           24             18             no
+10.0.2.0/24          3.3.3.3           24             18             no
+10.0.2.0/24          5.5.5.5           24             Pop tag        yes
+10.0.3.0/24          2.2.2.2           25             19             no
+10.0.3.0/24          1.1.1.1           25             19             no
+10.0.3.0/24          3.3.3.3           25             Pop tag        no
+10.0.3.0/24          5.5.5.5           25             Pop tag        yes
+10.0.4.0/24          2.2.2.2           3              18             no
+10.0.4.0/24          1.1.1.1           3              17             no
+10.0.4.0/24          3.3.3.3           3              17             no
+10.0.4.0/24          5.5.5.5           3              Pop tag        no
+</pre>
+
+<pre>
+# ldpctl show l2vpn pseudowires
+Interface   Neighbor        PWID           Status    
+mpw2        3.3.3.3         200            UP        
+mpw1        2.2.2.2         100            UP        
+mpw0        1.1.1.1         100            UP
+</pre>
+
+<pre>
+# ldpctl show l2vpn bindings  
+Neighbor: 1.1.1.1 - PWID: 100 (Ethernet)
+            Label          Group-ID       MTU       
+  Local     18             0              1500
+  Remote    27             0              1500
+Neighbor: 2.2.2.2 - PWID: 100 (Ethernet)
+            Label          Group-ID       MTU       
+  Local     17             0              1500
+  Remote    24             0              1500
+Neighbor: 3.3.3.3 - PWID: 200 (Ethernet)
+            Label          Group-ID       MTU       
+  Local     16             0              1500
+  Remote    24             0              1500
+</pre>
+
+<pre>
+# ifconfig mpw0
+mpw0: flags=51<UP,POINTOPOINT,RUNNING> mtu 1500
+        priority: 0
+        encapsulation-type ethernet
+        mpls label: local 18 remote 27
+        neighbor: 1.1.1.1
+        groups: mpw
+# ifconfig mpw1
+mpw1: flags=51<UP,POINTOPOINT,RUNNING> mtu 1500
+        priority: 0
+        encapsulation-type ethernet, control-word
+        mpls label: local 17 remote 24
+        neighbor: 2.2.2.2
+        groups: mpw
+# ifconfig mpw2
+mpw2: flags=51<UP,POINTOPOINT,RUNNING> mtu 1500
+        priority: 0
+        encapsulation-type ethernet, control-word
+        mpls label: local 16 remote 24
+        neighbor: 3.3.3.3
+        groups: mpw
+</pre>
