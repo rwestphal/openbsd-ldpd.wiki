@@ -1,10 +1,27 @@
+## Install
+VPLS support
+
+<pre>
+$ git clone https://github.com/rzalamena/vpls-src.git
+$ cd vpls-src
+$ git checkout -b develop origin/develop
+$ sh build.sh -k -i -l
+# tar -C / -xvzphf vpls.tgz
+</pre>
+
+## Topology
 ![](https://sockaddr.files.wordpress.com/2015/03/vpls1.png)
 
+## Configuration
+The first step is to setup the interfaces:
+* A loopback interface is required for the targeted neighbors;
+* A bridge(4) interface is required for each VPLS;
+* A mpw(4) interface is requiered for each pseudowired;
+* All the local and mpw(4) interfaces should be attached to the VPLS's bridge(4) interface.
 <pre>
 ifconfig lo1 alias 4.4.4.4 netmask 255.255.255.255
 ifconfig em2 10.0.4.4/24 mpls
 ifconfig em1 up
-
 ifconfig bridge0 create
 ifconfig bridge0 up
 ifconfig mpw0 create
@@ -58,6 +75,7 @@ l2vpn CUST_A type vpls {
 }
 </pre>
 
+## Verification
 <pre>
 # ldpctl show neighbor 
 ID              State              Address         Uptime    
