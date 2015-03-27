@@ -75,6 +75,19 @@ l2vpn CUST_A type vpls {
 }
 </pre>
 
+CE1:
+<pre>
+!
+interface FastEthernet0/0
+ ip address 172.16.1.1 255.255.255.0
+ !
+!
+</pre>
+
+<pre>
+</pre>
+
+
 ## Verification
 <pre>
 # ldpctl show neighbor 
