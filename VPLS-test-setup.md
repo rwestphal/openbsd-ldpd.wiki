@@ -13,6 +13,8 @@ $ sh build.sh -k -i -l
 ![](https://sockaddr.files.wordpress.com/2015/03/vpls1.png)
 
 ## Configuration
+
+#### OpenBSD
 The first step is to setup the interfaces:
 * A loopback interface is required for the targeted neighbors;
 * A bridge(4) interface is required for each VPLS;
@@ -75,16 +77,16 @@ l2vpn CUST_A type vpls {
 }
 </pre>
 
-CE1:
+#### Cisco routers
+CE1 (IOS):
 <pre>
-!
 interface FastEthernet0/0
  ip address 172.16.1.1 255.255.255.0
  !
 !
 </pre>
 
-CE2:
+CE2 (IOS):
 <pre>
 interface FastEthernet0/0
  ip address 172.16.1.2 255.255.255.0
@@ -92,7 +94,7 @@ interface FastEthernet0/0
 !
 </pre>
 
-CE3:
+CE3 (IOS):
 <pre>
 interface FastEthernet0/0
  no ip address
@@ -104,7 +106,7 @@ interface FastEthernet0/0.10
 !
 </pre>
 
-CE4:
+CE4 (IOS):
 <pre>
 interface FastEthernet0/0
  ip address 172.16.1.4 255.255.255.0
@@ -116,41 +118,7 @@ interface FastEthernet0/0.10
 !
 </pre>
 
-P:
-<pre>
-interface Loopback1
- ip address 5.5.5.5 255.255.255.255
- ip ospf 1 area 0
- !
-!
-interface FastEthernet0/0
- ip address 10.0.1.5 255.255.255.0
- ip ospf 1 area 0
- mpls ip
- !
-!
-interface FastEthernet1/0
- ip address 10.0.3.5 255.255.255.0
- ip ospf 1 area 0
- mpls ip
- !
-!
-interface FastEthernet1/1
- ip address 10.0.4.5 255.255.255.0
- ip ospf 1 area 0
- mpls ip
- !
-!
-interface FastEthernet2/0
- ip address 10.0.2.5 255.255.255.0
- ip ospf 1 area 0
- mpls ip
- !
-!
-router ospf 1
-</pre>
-
-PE1:
+PE1 (IOS-XE):
 <pre>
 l2vpn vfi context VFI 
  vpn id 1
@@ -183,7 +151,7 @@ interface GigabitEthernet2
 router ospf 1
 </pre>
 
-PE1:
+PE2 (IOS-XE):
 <pre>
 l2vpn vfi context VFI 
  vpn id 2
@@ -211,7 +179,7 @@ interface GigabitEthernet2
 router ospf 1
 </pre>
 
-PE3:
+PE3 (IOS):
 <pre>
 interface Loopback1
  ip address 3.3.3.3 255.255.255.255
@@ -225,6 +193,40 @@ interface FastEthernet0/0
 !
 interface FastEthernet1/0
  ip address 10.0.3.3 255.255.255.0
+ ip ospf 1 area 0
+ mpls ip
+ !
+!
+router ospf 1
+</pre>
+
+P (IOS):
+<pre>
+interface Loopback1
+ ip address 5.5.5.5 255.255.255.255
+ ip ospf 1 area 0
+ !
+!
+interface FastEthernet0/0
+ ip address 10.0.1.5 255.255.255.0
+ ip ospf 1 area 0
+ mpls ip
+ !
+!
+interface FastEthernet1/0
+ ip address 10.0.3.5 255.255.255.0
+ ip ospf 1 area 0
+ mpls ip
+ !
+!
+interface FastEthernet1/1
+ ip address 10.0.4.5 255.255.255.0
+ ip ospf 1 area 0
+ mpls ip
+ !
+!
+interface FastEthernet2/0
+ ip address 10.0.2.5 255.255.255.0
  ip ospf 1 area 0
  mpls ip
  !
