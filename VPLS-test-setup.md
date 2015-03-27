@@ -84,9 +84,153 @@ interface FastEthernet0/0
 !
 </pre>
 
+CE2:
 <pre>
+interface FastEthernet0/0
+ ip address 172.16.1.2 255.255.255.0
+ !
+!
 </pre>
 
+CE3:
+<pre>
+interface FastEthernet0/0
+ no ip address
+ !
+!
+interface FastEthernet0/0.10
+ encapsulation dot1Q 10
+ ip address 192.168.1.3 255.255.255.0
+!
+</pre>
+
+CE4:
+<pre>
+interface FastEthernet0/0
+ ip address 172.16.1.4 255.255.255.0
+ !
+!
+interface FastEthernet0/0.10
+ encapsulation dot1Q 10
+ ip address 192.168.1.4 255.255.255.0
+!
+</pre>
+
+P:
+<pre>
+interface Loopback1
+ ip address 5.5.5.5 255.255.255.255
+ ip ospf 1 area 0
+ !
+!
+interface FastEthernet0/0
+ ip address 10.0.1.5 255.255.255.0
+ ip ospf 1 area 0
+ mpls ip
+ !
+!
+interface FastEthernet1/0
+ ip address 10.0.3.5 255.255.255.0
+ ip ospf 1 area 0
+ mpls ip
+ !
+!
+interface FastEthernet1/1
+ ip address 10.0.4.5 255.255.255.0
+ ip ospf 1 area 0
+ mpls ip
+ !
+!
+interface FastEthernet2/0
+ ip address 10.0.2.5 255.255.255.0
+ ip ospf 1 area 0
+ mpls ip
+ !
+!
+router ospf 1
+</pre>
+
+PE1:
+<pre>
+l2vpn vfi context VFI 
+ vpn id 1
+ member pseudowire1
+!
+bridge-domain 1 
+ member GigabitEthernet1 service-instance 1
+ member vfi VFI
+!
+interface Loopback1
+ ip address 1.1.1.1 255.255.255.255
+ ip ospf 1 area 0
+!
+interface pseudowire1
+ encapsulation mpls
+ neighbor 4.4.4.4 100
+ control-word exclude
+!
+interface GigabitEthernet1
+ no ip address
+ service instance 1 ethernet
+  encapsulation untagged
+ !
+!
+interface GigabitEthernet2
+ ip address 10.0.1.1 255.255.255.0
+ ip ospf 1 area 0
+ mpls ip
+!
+router ospf 1
+</pre>
+
+PE1:
+<pre>
+l2vpn vfi context VFI 
+ vpn id 2
+ member 4.4.4.4 100 encapsulation mpls
+!
+bridge-domain 1 
+ member GigabitEthernet2 service-instance 1
+ member vfi VFI
+!
+interface Loopback1
+ ip address 2.2.2.2 255.255.255.255
+ ip ospf 1 area 0
+!
+interface GigabitEthernet1
+ ip address 10.0.2.2 255.255.255.0
+ ip ospf 1 area 0
+ mpls ip
+!
+interface GigabitEthernet2
+ no ip address
+ service instance 1 ethernet
+  encapsulation untagged
+ !
+!
+router ospf 1
+</pre>
+
+PE3:
+<pre>
+interface Loopback1
+ ip address 3.3.3.3 255.255.255.255
+ ip ospf 1 area 0
+ !
+!
+interface FastEthernet0/0
+ no ip address
+ xconnect 4.4.4.4 200 encapsulation mpls
+ !
+!
+interface FastEthernet1/0
+ ip address 10.0.3.3 255.255.255.0
+ ip ospf 1 area 0
+ mpls ip
+ !
+!
+router ospf 1
+</pre>
 
 ## Verification
 <pre>
