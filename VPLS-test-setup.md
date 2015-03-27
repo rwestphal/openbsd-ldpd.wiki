@@ -1,5 +1,34 @@
 ![](https://sockaddr.files.wordpress.com/2015/03/vpls1.png)
 
+<pre>
+ifconfig lo1 alias 4.4.4.4 netmask 255.255.255.255
+ifconfig em2 10.0.4.4/24 mpls
+ifconfig em1 up
+
+ifconfig bridge0 create
+ifconfig bridge0 up
+ifconfig mpw0 create
+ifconfig mpw0 up
+ifconfig mpw1 create
+ifconfig mpw1 up
+ifconfig mpw2 create
+ifconfig mpw2 up
+ifconfig bridge0 add em1
+ifconfig bridge0 add mpw0
+ifconfig bridge0 add mpw1
+ifconfig bridge0 add mpw2
+</pre>
+
+ospfd.conf:
+<pre>
+router-id 4.4.4.4
+
+area 0.0.0.0 {
+        interface lo1
+        interface em2
+}
+</pre>
+
 ldpd.conf:
 <pre>
 router-id 4.4.4.4
