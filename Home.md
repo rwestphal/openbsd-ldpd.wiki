@@ -28,3 +28,25 @@ l2vpn CUST_A type vpls {
         }
 }
 </pre>
+
+<pre>
+</pre>
+
+<pre>
+</pre>
+
+<pre>
+</pre>
+
+<pre>
+</pre>
+
+<pre>
+</pre>
+
+# ldpctl show neighbor 
+ID              State              Address         Uptime    
+2.2.2.2         OPERATIONAL        2.2.2.2         00:52:53       
+1.1.1.1         OPERATIONAL        1.1.1.1         00:52:54       
+3.3.3.3         OPERATIONAL        3.3.3.3         00:52:54       
+5.5.5.5         OPERATIONAL        5.5.5.5         01:36:05
