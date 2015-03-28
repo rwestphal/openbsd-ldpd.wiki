@@ -5,6 +5,8 @@ In order to test VPLS support on OpenBSD, the following software needs to be upg
 $ git clone https://github.com/rzalamena/vpls-src.git
 $ cd vpls-src
 $ git checkout -b develop origin/develop
+$ cp sys/sys/sockio.h /usr/include/sys/sockio.h
+$ cp sys/netmpls/mpls.h /usr/include/netmpls/mpls.h
 $ sh build.sh -k -i -l
 # tar -C / -xvzphf vpls.tgz
 </pre>
