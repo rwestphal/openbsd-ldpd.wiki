@@ -40,7 +40,7 @@ ifconfig bridge0 add mpw0
 ifconfig bridge0 add mpw1
 </pre>
 
-ospfd.conf:
+Edit /etc/ospfd.conf:
 <pre>
 router-id 3.3.3.3
 
@@ -50,7 +50,7 @@ area 0.0.0.0 {
 }
 </pre>
 
-ldpd.conf:
+Edit /etc/ldpd.conf:
 <pre>
 router-id 3.3.3.3
  
@@ -73,6 +73,8 @@ l2vpn CUST_A type vpls {
         }
 }
 </pre>
+
+There's no need to configure targeted neighbors for the remote PEs because they are created automatically for each pseudowire.
 
 #### Cisco routers
 CE1 (IOS):
@@ -197,6 +199,7 @@ router ospf 1
 </pre>
 
 ## Verification - Control Plane
+Verify that all the required neighbor sessions were established:
 <pre>
 $ ldpctl show neighbor 
 ID              State              Address         Uptime    
@@ -211,6 +214,7 @@ ID              Type      Source          Holdtime
 1.1.1.1         Targeted  1.1.1.1         45    
 </pre>
 
+Verify if there's a remote label in use for each remote PE's loopback:
 <pre>
 $ ldpctl show lib
 Destination          Nexthop           Local Label    Remote Label   In Use    
@@ -237,6 +241,7 @@ Destination          Nexthop           Local Label    Remote Label   In Use
 10.0.3.0/24          4.4.4.4           3              Pop tag        no
 </pre>
 
+Check if the pseudowires are up:
 <pre>
 $ ldpctl show l2vpn pseudowires
 Interface   Neighbor        PWID           Status    
@@ -244,6 +249,7 @@ mpw1        2.2.2.2         100            UP
 mpw0        1.1.1.1         100            UP
 </pre>
 
+Check the label bindings for the pseudowires:
 <pre>
 $ ldpctl show l2vpn bindings  
 Neighbor: 1.1.1.1 - PWID: 100 (Ethernet)
