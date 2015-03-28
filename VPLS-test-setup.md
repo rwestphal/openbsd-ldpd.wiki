@@ -104,6 +104,7 @@ PE1 (IOS-XE):
 l2vpn vfi context VFI 
  vpn id 1
  member pseudowire1
+ member pseudowire2
 !
 bridge-domain 1 
  member GigabitEthernet1 service-instance 1
@@ -115,8 +116,12 @@ interface Loopback1
 !
 interface pseudowire1
  encapsulation mpls
- neighbor 4.4.4.4 100
+ neighbor 3.3.3.3 100
  control-word exclude
+!
+interface pseudowire2
+ encapsulation mpls
+ neighbor 2.2.2.2 100
 !
 interface GigabitEthernet1
  no ip address
@@ -136,7 +141,8 @@ PE2 (IOS-XE):
 <pre>
 l2vpn vfi context VFI 
  vpn id 2
- member 4.4.4.4 100 encapsulation mpls
+ member 1.1.1.1 100 encapsulation mpls
+ member 3.3.3.3 100 encapsulation mpls
 !
 bridge-domain 1 
  member GigabitEthernet2 service-instance 1
