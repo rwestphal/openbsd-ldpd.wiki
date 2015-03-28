@@ -15,7 +15,7 @@ A reboot is required to load the new kernel.
 
 In this topology there are 3 PE routers, 3 CE routers and one P router (not attached no any consumer site). PE1 (IOS-XE), PE2 (IOS-XE) and PE3 (OpenBSD) share the same VPLS membership. OSPF is used as the IGP and LDP is used to set up the LSPs among the PEs and to signal the pseudowires.
 
-![](https://sockaddr.files.wordpress.com/2015/03/vpls1.png)
+![](http://www.inf.ufrgs.br/~rwestphal/files/vpls.png)
 
 ## Configuration
 
@@ -196,7 +196,7 @@ mpls ldp neighbor 3.3.3.3 password openbsd
 router ospf 1
 </pre>
 
-## Verification
+## Verification - Control Plane
 <pre>
 $ ldpctl show neighbor 
 ID              State              Address         Uptime    
@@ -256,6 +256,8 @@ Neighbor: 2.2.2.2 - PWID: 100 (Ethernet)
   Remote    24             0              1500
 </pre>
 
+## Verification - Data Plane
+Verify that the mpw(4) interfaces were correctly configured by ldpd(8):
 <pre>
 $ ifconfig mpw0
 mpw0: flags=51<UP,POINTOPOINT,RUNNING> mtu 1500
@@ -273,6 +275,7 @@ mpw1: flags=51<UP,POINTOPOINT,RUNNING> mtu 1500
         groups: mpw
 </pre>
 
+Do a broadcast ping from CE3:
 <pre>
 CE4#ping 172.16.1.255 
 
@@ -282,3 +285,15 @@ Sending 5, 100-byte ICMP Echos to 172.16.1.255, timeout is 2 seconds:
 Reply to request 0 from 172.16.1.2, 36 ms
 Reply to request 0 from 172.16.1.1, 36 ms....
 </pre>
+
+Check if the ICMP Request in the PE1 pseudowire contains two MPLS labels and no Control Word field:
+![](http://www.inf.ufrgs.br/~rwestphal/files/w1.png)
+
+Check if the ICMP Request in the PE2 pseudowire contains two MPLS labels and one Control Word field:
+![](http://www.inf.ufrgs.br/~rwestphal/files/w2.png)
+
+Check if the ICMP Reply in the PE1 pseudowire contains one MPLS label (due to the PHP behavior) and no Control Word field:
+![](http://www.inf.ufrgs.br/~rwestphal/files/w4.png)
+
+Check if the ICMP Reply in the PE2 pseudowire contains one MPLS label (due to the PHP behavior) and one Control Word field:
+![](http://www.inf.ufrgs.br/~rwestphal/files/w3.png)
