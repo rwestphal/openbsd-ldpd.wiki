@@ -12,6 +12,9 @@ $ sh build.sh -k -i -l
 A reboot is required to load the new kernel.
 
 ## Topology
+
+In this topology there are 4 PE routers, 4 CE routers and one P router (not attached no any consumer site). PE1 (IOS-XE), PE2 (IOS-XE) and PE3 (OpenBSD) share the same VPLS membership. PE3 (IOS) doesn't not support VPLS, but supports VPWS (aka PWE3). A VPWS was then configured between PE4 and PE3. Since VPLS is a superset of VPWS when the layer 2 encapsulation is Ethernet, everything works as expected.
+
 ![](https://sockaddr.files.wordpress.com/2015/03/vpls1.png)
 
 ## Configuration
@@ -20,7 +23,7 @@ A reboot is required to load the new kernel.
 The first step is to set up the interfaces:
 * A loopback interface is required for the targeted neighbors;
 * A bridge(4) interface is required for each VPLS;
-* A mpw(4) interface is requiered for each pseudowired;
+* A mpw(4) interface is required for each pseudowired;
 * All the local and mpw(4) interfaces should be attached to the VPLS's bridge(4) interface.
 <pre>
 ifconfig lo1 alias 4.4.4.4 netmask 255.255.255.255
