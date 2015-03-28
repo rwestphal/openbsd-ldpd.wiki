@@ -13,7 +13,7 @@ A reboot is required to load the new kernel.
 
 ## Topology
 
-In this topology there are 4 PE routers, 4 CE routers and one P router (not attached no any consumer site). PE1 (IOS-XE), PE2 (IOS-XE) and PE3 (OpenBSD) share the same VPLS membership. PE3 (IOS) doesn't not support VPLS, but supports VPWS (aka PWE3). A VPWS was then configured between PE4 and PE3. Since VPLS is a superset of VPWS when the layer 2 encapsulation is Ethernet, everything works as expected.
+In this topology there are 3 PE routers, 3 CE routers and one P router (not attached no any consumer site). PE1 (IOS-XE), PE2 (IOS-XE) and PE3 (OpenBSD) share the same VPLS membership. OSPF is used as the IGP and LDP is used to set up the LSPs among the PEs and to signal the pseudowires.
 
 ![](https://sockaddr.files.wordpress.com/2015/03/vpls1.png)
 
@@ -26,8 +26,8 @@ The first step is to set up the interfaces:
 * A mpw(4) interface is required for each pseudowired;
 * All the local and mpw(4) interfaces should be attached to the VPLS's bridge(4) interface.
 <pre>
-ifconfig lo1 alias 4.4.4.4 netmask 255.255.255.255
-ifconfig em2 10.0.4.4/24 mpls
+ifconfig lo1 alias 3.3.3.3 netmask 255.255.255.255
+ifconfig em2 10.0.3.3/24 mpls
 ifconfig em1 up
 ifconfig bridge0 create
 ifconfig bridge0 up
@@ -35,17 +35,14 @@ ifconfig mpw0 create
 ifconfig mpw0 up
 ifconfig mpw1 create
 ifconfig mpw1 up
-ifconfig mpw2 create
-ifconfig mpw2 up
 ifconfig bridge0 add em1
 ifconfig bridge0 add mpw0
 ifconfig bridge0 add mpw1
-ifconfig bridge0 add mpw2
 </pre>
 
 ospfd.conf:
 <pre>
-router-id 4.4.4.4
+router-id 3.3.3.3
 
 area 0.0.0.0 {
         interface lo1
@@ -55,18 +52,17 @@ area 0.0.0.0 {
 
 ldpd.conf:
 <pre>
-router-id 4.4.4.4
+router-id 3.3.3.3
  
 interface em2
  
-neighbor 5.5.5.5 {
+neighbor 4.4.4.4 {
         password openbsd
 }
  
 l2vpn CUST_A type vpls {
         bridge bridge0
         interface em1
- 
         pseudowire mpw0 {
                 neighbor 1.1.1.1
                 pw-id 100
@@ -74,10 +70,6 @@ l2vpn CUST_A type vpls {
         pseudowire mpw1 {
                 neighbor 2.2.2.2
                 pw-id 100
-        }
-        pseudowire mpw2 {
-                neighbor 3.3.3.3
-                pw-id 200
         }
 }
 </pre>
@@ -102,24 +94,8 @@ interface FastEthernet0/0
 CE3 (IOS):
 <pre>
 interface FastEthernet0/0
- no ip address
+ ip address 172.16.1.3 255.255.255.0
  !
-!
-interface FastEthernet0/0.10
- encapsulation dot1Q 10
- ip address 192.168.1.3 255.255.255.0
-!
-</pre>
-
-CE4 (IOS):
-<pre>
-interface FastEthernet0/0
- ip address 172.16.1.4 255.255.255.0
- !
-!
-interface FastEthernet0/0.10
- encapsulation dot1Q 10
- ip address 192.168.1.4 255.255.255.0
 !
 </pre>
 
@@ -184,57 +160,32 @@ interface GigabitEthernet2
 router ospf 1
 </pre>
 
-PE3 (IOS):
-<pre>
-interface Loopback1
- ip address 3.3.3.3 255.255.255.255
- ip ospf 1 area 0
- !
-!
-interface FastEthernet0/0
- no ip address
- xconnect 4.4.4.4 200 encapsulation mpls
- !
-!
-interface FastEthernet1/0
- ip address 10.0.3.3 255.255.255.0
- ip ospf 1 area 0
- mpls ip
- !
-!
-router ospf 1
-</pre>
-
 P (IOS):
 <pre>
 interface Loopback1
- ip address 5.5.5.5 255.255.255.255
+ ip address 4.4.4.4 255.255.255.255
  ip ospf 1 area 0
  !
 !
 interface FastEthernet0/0
- ip address 10.0.1.5 255.255.255.0
- ip ospf 1 area 0
- mpls ip
- !
-!
-interface FastEthernet1/0
- ip address 10.0.3.5 255.255.255.0
+ ip address 10.0.1.4 255.255.255.0
  ip ospf 1 area 0
  mpls ip
  !
 !
 interface FastEthernet1/1
- ip address 10.0.4.5 255.255.255.0
+ ip address 10.0.3.4 255.255.255.0
  ip ospf 1 area 0
  mpls ip
  !
 !
 interface FastEthernet2/0
- ip address 10.0.2.5 255.255.255.0
+ ip address 10.0.2.4 255.255.255.0
  ip ospf 1 area 0
  mpls ip
  !
+!
+mpls ldp neighbor 3.3.3.3 password openbsd
 !
 router ospf 1
 </pre>
