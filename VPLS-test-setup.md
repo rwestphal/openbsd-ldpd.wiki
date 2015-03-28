@@ -23,7 +23,7 @@ In this topology there are 3 PE routers, 3 CE routers and one P router (not atta
 The first step is to set up the interfaces:
 * A loopback interface is required for the targeted neighbors;
 * A bridge(4) interface is required for each VPLS;
-* A mpw(4) interface is required for each pseudowired;
+* A mpw(4) interface is required for each pseudowire;
 * All the local and mpw(4) interfaces should be attached to the VPLS's bridge(4) interface.
 <pre>
 ifconfig lo1 alias 3.3.3.3 netmask 255.255.255.255
@@ -214,7 +214,7 @@ ID              Type      Source          Holdtime
 1.1.1.1         Targeted  1.1.1.1         45    
 </pre>
 
-Verify if there's a remote label in use for each remote PE's loopback:
+Verify if there's a remote label for each remote PE's loopback:
 <pre>
 $ ldpctl show lib
 Destination          Nexthop           Local Label    Remote Label   In Use    
@@ -249,7 +249,7 @@ mpw1        2.2.2.2         100            UP
 mpw0        1.1.1.1         100            UP
 </pre>
 
-Check the label bindings for the pseudowires:
+Check the label bindings of the pseudowires:
 <pre>
 $ ldpctl show l2vpn bindings  
 Neighbor: 1.1.1.1 - PWID: 100 (Ethernet)
