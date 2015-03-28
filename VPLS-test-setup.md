@@ -1,6 +1,6 @@
 ## Install
-VPLS support
 
+In order to test VPLS support on OpenBSD, the following software needs to be upgraded: kernel, ifconfig, ldpd and ldpctl. Rafael Zalamena did set up a repository with all these software plus a script to build and install everything:
 <pre>
 $ git clone https://github.com/rzalamena/vpls-src.git
 $ cd vpls-src
@@ -9,13 +9,15 @@ $ sh build.sh -k -i -l
 # tar -C / -xvzphf vpls.tgz
 </pre>
 
+A reboot is required to load the new kernel.
+
 ## Topology
 ![](https://sockaddr.files.wordpress.com/2015/03/vpls1.png)
 
 ## Configuration
 
 #### OpenBSD
-The first step is to setup the interfaces:
+The first step is to set up the interfaces:
 * A loopback interface is required for the targeted neighbors;
 * A bridge(4) interface is required for each VPLS;
 * A mpw(4) interface is requiered for each pseudowired;
@@ -236,16 +238,23 @@ router ospf 1
 
 ## Verification
 <pre>
-# ldpctl show neighbor 
+$ ldpctl show neighbor 
 ID              State              Address         Uptime    
 2.2.2.2         OPERATIONAL        2.2.2.2         00:52:53       
 1.1.1.1         OPERATIONAL        1.1.1.1         00:52:54       
 3.3.3.3         OPERATIONAL        3.3.3.3         00:52:54       
 5.5.5.5         OPERATIONAL        5.5.5.5         01:36:05
+
+$ ldpctl show discovery
+ID              Type      Source          Holdtime 
+5.5.5.5         Link      em2             15       
+3.3.3.3         Targeted  3.3.3.3         45       
+2.2.2.2         Targeted  2.2.2.2         45       
+1.1.1.1         Targeted  1.1.1.1         45      
 </pre>
 
 <pre>
-# ldpctl show lib
+$ ldpctl show lib
 Destination          Nexthop           Local Label    Remote Label   In Use    
 1.1.1.1/32           2.2.2.2           19             17             no
 1.1.1.1/32           1.1.1.1           19             Pop tag        no
@@ -286,7 +295,7 @@ Destination          Nexthop           Local Label    Remote Label   In Use
 </pre>
 
 <pre>
-# ldpctl show l2vpn pseudowires
+$ ldpctl show l2vpn pseudowires
 Interface   Neighbor        PWID           Status    
 mpw2        3.3.3.3         200            UP        
 mpw1        2.2.2.2         100            UP        
@@ -294,7 +303,7 @@ mpw0        1.1.1.1         100            UP
 </pre>
 
 <pre>
-# ldpctl show l2vpn bindings  
+$ ldpctl show l2vpn bindings  
 Neighbor: 1.1.1.1 - PWID: 100 (Ethernet)
             Label          Group-ID       MTU       
   Local     18             0              1500
@@ -310,21 +319,21 @@ Neighbor: 3.3.3.3 - PWID: 200 (Ethernet)
 </pre>
 
 <pre>
-# ifconfig mpw0
+$ ifconfig mpw0
 mpw0: flags=51<UP,POINTOPOINT,RUNNING> mtu 1500
         priority: 0
         encapsulation-type ethernet
         mpls label: local 18 remote 27
         neighbor: 1.1.1.1
         groups: mpw
-# ifconfig mpw1
+$ ifconfig mpw1
 mpw1: flags=51<UP,POINTOPOINT,RUNNING> mtu 1500
         priority: 0
         encapsulation-type ethernet, control-word
         mpls label: local 17 remote 24
         neighbor: 2.2.2.2
         groups: mpw
-# ifconfig mpw2
+$ ifconfig mpw2
 mpw2: flags=51<UP,POINTOPOINT,RUNNING> mtu 1500
         priority: 0
         encapsulation-type ethernet, control-word
