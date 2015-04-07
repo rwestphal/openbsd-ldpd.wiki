@@ -2,9 +2,9 @@
 
 In order to test VPLS support on OpenBSD, the following software needs to be upgraded: kernel, ifconfig, ldpd and ldpctl. Rafael Zalamena did set up a repository with all these software plus a script to build and install everything:
 <pre>
-$ git clone https://github.com/rzalamena/vpls-src.git
-$ cd vpls-src
-$ git checkout -b develop origin/develop
+$ wget https://github.com/rzalamena/vpls-src/archive/develop.zip
+$ unzip develop.zip
+$ cd vpls-src-develop/
 $ cp sys/sys/sockio.h /usr/include/sys/sockio.h
 $ cp sys/netmpls/mpls.h /usr/include/netmpls/mpls.h
 $ sh build.sh -k -i -l
