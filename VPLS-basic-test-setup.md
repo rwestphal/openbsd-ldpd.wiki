@@ -1,17 +1,6 @@
 ## Install
 
-In order to test VPLS support on OpenBSD, the following software needs to be upgraded: kernel, ifconfig, ldpd and ldpctl. Rafael Zalamena did set up a repository with all these software plus a script to build and install everything:
-<pre>
-$ wget https://github.com/rzalamena/vpls-src/archive/develop.zip
-$ unzip develop.zip
-$ cd vpls-src-develop/
-$ cp sys/sys/sockio.h /usr/include/sys/sockio.h
-$ cp sys/netmpls/mpls.h /usr/include/netmpls/mpls.h
-$ sh build.sh -k -i -l
-# tar -C / -xvzphf vpls.tgz
-</pre>
-
-A reboot is required to load the new kernel.
+OpenBSD 5.8 supports the VPLS solution out of the box, there's no need to install anything.
 
 ## Topology
 
