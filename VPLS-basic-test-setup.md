@@ -19,6 +19,7 @@ The first step is to set up the interfaces:
 <pre>
 ifconfig lo1 alias 3.3.3.3 netmask 255.255.255.255
 ifconfig em2 10.0.3.3/24 mpls
+ifconfig em2 mtu 1530
 ifconfig em1 up
 ifconfig bridge0 create
 ifconfig bridge0 up
@@ -30,6 +31,13 @@ ifconfig bridge0 add em1
 ifconfig bridge0 add mpw0
 ifconfig bridge0 add mpw1
 </pre>
+
+Edit /etc/pf.conf and add the following line:
+<pre>
+set reassemble no
+</pre>
+
+This prevents the kernel from reassembling fragmented packets coming from the CE (thanks to frc-javier for noting this).
 
 Edit /etc/ospfd.conf:
 <pre>
@@ -123,6 +131,7 @@ interface GigabitEthernet1
  !
 !
 interface GigabitEthernet2
+ mtu 1530
  ip address 10.0.1.1 255.255.255.0
  ip ospf 1 area 0
  mpls ip
@@ -146,6 +155,7 @@ interface Loopback1
  ip ospf 1 area 0
 !
 interface GigabitEthernet1
+ mtu 1530
  ip address 10.0.2.2 255.255.255.0
  ip ospf 1 area 0
  mpls ip
@@ -167,18 +177,21 @@ interface Loopback1
  !
 !
 interface FastEthernet0/0
+ mtu 1530
  ip address 10.0.1.4 255.255.255.0
  ip ospf 1 area 0
  mpls ip
  !
 !
 interface FastEthernet1/1
+ mtu 1530
  ip address 10.0.3.4 255.255.255.0
  ip ospf 1 area 0
  mpls ip
  !
 !
 interface FastEthernet2/0
+ mtu 1530
  ip address 10.0.2.4 255.255.255.0
  ip ospf 1 area 0
  mpls ip
