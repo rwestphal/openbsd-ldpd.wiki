@@ -6,7 +6,7 @@ OpenBSD 5.8 supports the VPLS solution out of the box, there's no need to instal
 
 In this topology there are 3 PE routers, 3 CE routers and one P router (not attached no any consumer site). PE1 (IOS-XE), PE2 (IOS-XE) and PE3 (OpenBSD) share the same VPLS membership. OSPF is used as the IGP and LDP is used to set up the LSPs among the PEs and to signal the pseudowires.
 
-![](http://www.inf.ufrgs.br/~rwestphal/files/vpls.png)
+![](https://s22.postimg.org/9z4dv9wi9/vpls.png)
 
 ## Configuration
 
@@ -297,13 +297,13 @@ Reply to request 0 from 172.16.1.1, 36 ms....
 </pre>
 
 Check if the ICMP Request in the PE1 pseudowire contains two MPLS labels and no Control Word field:
-![](http://www.inf.ufrgs.br/~rwestphal/files/w1.png)
+![](https://s22.postimg.org/cuhh250i9/image.png)
 
 Check if the ICMP Request in the PE2 pseudowire contains two MPLS labels and one Control Word field:
-![](http://www.inf.ufrgs.br/~rwestphal/files/w2.png)
+![](https://s22.postimg.org/reyjwyvgx/image.png)
 
 Check if the ICMP Reply in the PE1 pseudowire contains one MPLS label (due to the PHP behavior) and no Control Word field:
-![](http://www.inf.ufrgs.br/~rwestphal/files/w4.png)
+![](https://s22.postimg.org/swk08j07l/image.png)
 
 Check if the ICMP Reply in the PE2 pseudowire contains one MPLS label (due to the PHP behavior) and one Control Word field:
-![](http://www.inf.ufrgs.br/~rwestphal/files/w3.png)
+![](https://s22.postimg.org/hvov3i7yp/image.png)
